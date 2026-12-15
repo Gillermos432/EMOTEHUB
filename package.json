@@ -1,0 +1,15 @@
+{
+  "name": "emotehub",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/api"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace apps/api run dev",
+    "start:api": "npm --workspace apps/api start"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
