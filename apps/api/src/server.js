@@ -1,0 +1,10 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import { createClient } from '@supabase/supabase-js';
+const app=express();app.use(helmet());app.use(cors({origin:process.env.CORS_ORIGIN?.split(',')||true}));app.use(express.json({limit:'32kb'}));
+const supabase=process.env.SUPABASE_URL&&process.env.SUPABASE_SERVICE_ROLE_KEY?createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false}}):null;
+const demo=[{id:'demo-hype',code:'HYPEHUB',name:'Hype',image_url:'https://placehold.co/96x96/183b31/7df0b7?text=HYPE',sharing_mode:'universal'},{id:'demo-pepe',code:'PEPEWAVE',name:'Pepe Wave',image_url:'https://placehold.co/96x96/183b31/7df0b7?text=PEPE',sharing_mode:'universal'},{id:'demo-gg',code:'GGWP',name:'GGWP',image_url:'https://placehold.co/96x96/183b31/7df0b7?text=GG',sharing_mode:'universal'}];
+app.get('/health',(_req,res)=>res.json({ok:true,service:'emotehub-api',database:!!supabase}));
+app.get('/v1/emotes',async(req,res)=>{if(!supabase)return res.json({items:demo,source:'demo'});const channel=String(req.query.channel||'').slice(0,100);let query=supabase.from('emotes').select('id,code,name,image_url,sharing_mode,owner_channel,approved_channels').eq('status','approved');if(channel)query=query.or('sharing_mode.eq.universal,approved_channels.cs.{'+channel+'}');else query=query.eq('sharing_mode','universal');const {data,error}=await query.limit(200);if(error)return res.status(500).json({error:'catalog_unavailable'});res.json({items:data||[],source:'database'});});
+app.listen(Number(process.env.PORT||8787),()=>console.log('EMOTEHUB API listening'));
