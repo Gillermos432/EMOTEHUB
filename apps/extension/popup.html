@@ -1,1 +1,41 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EMOTEHUB</title><link rel="stylesheet" href="popup.css"></head><body><header><b>🟢 EMOTEHUB</b><small>Every emote. Every stream.</small></header><main><p id="channel">Open a Kick channel to get started</p><input id="search" placeholder="Search emotes..."><nav><button class="active" data-tab="all">Discover</button><button data-tab="favorites">Favorites</button></nav><section id="grid"></section><p id="status">Select an emote to insert its shortcode in chat.</p></main><footer>Creator tools · EMOTEHUB beta</footer><script src="popup.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EMOTEHUB</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">E</span><div><strong>EMOTEHUB</strong><small>THE CHAT EMOTE LAYER</small></div></div>
+    <span class="live-pill"><i></i> KICK</span>
+  </header>
+  <main>
+    <section class="channel-card">
+      <div class="channel-avatar" id="channelAvatar">K</div>
+      <div class="channel-meta"><span class="eyebrow">YOU'RE WATCHING</span><strong id="channelName">No channel detected</strong><small id="channelHint">Open a Kick stream to load its emotes</small></div>
+      <span class="channel-dot"></span>
+    </section>
+    <div class="section-heading"><div><span class="eyebrow">EMOTE LIBRARY</span><h1>Pick your reaction.</h1></div><button id="addToggle" class="add-button" type="button"><span>＋</span> Add emote</button></div>
+    <form id="addForm" class="add-form" hidden>
+      <label for="emoteCode">Emote shortcode</label>
+      <input id="emoteCode" maxlength="24" placeholder="e.g. MYHYPE" autocomplete="off">
+      <label for="emoteFile">Image file</label>
+      <input id="emoteFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+      <div class="form-actions"><button id="cancelAdd" class="quiet-button" type="button">Cancel</button><button class="primary-button" type="submit">Save to this channel</button></div>
+      <small class="form-note">Personal emotes are saved on this browser for this channel.</small>
+    </form>
+    <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search emotes or shortcodes..." autocomplete="off"><kbd>/</kbd></label>
+    <nav class="tabs" aria-label="Emote collections">
+      <button class="tab active" data-tab="channel" type="button">This channel <span id="channelCount">0</span></button>
+      <button class="tab" data-tab="community" type="button">Community</button>
+      <button class="tab" data-tab="favorites" type="button">Saved</button>
+    </nav>
+    <div class="grid-wrap"><section id="grid" aria-live="polite"></section><div id="empty" class="empty-state" hidden><span>✳</span><strong>No emotes found</strong><small>Try another search or add your own emote.</small></div></div>
+    <p id="status" class="status">Choose an emote to add its shortcode to Kick chat.</p>
+  </main>
+  <footer><span>EMOTEHUB <b>•</b> BETA</span><span>Right-click an emote to save it</span></footer>
+  <script src="popup.js"></script>
+</body>
+</html>
